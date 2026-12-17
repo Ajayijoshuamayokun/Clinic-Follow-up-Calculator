@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>ClinicDates | Follow-up Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 5%,#e0eee6,transparent 28rem),#f4f7f5;color:#172b28;font-family:Arial,Helvetica,sans-serif}.shell{width:min(100% - 32px,660px);margin:auto;padding:26px 0}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:52px}.brand{text-decoration:none;color:#123b35;font:800 19px Arial,Helvetica,sans-serif}.brand span:last-child{color:#719083;font-weight:500}.plus{display:inline-grid;place-items:center;background:#123b35;color:white;border-radius:10px;width:32px;height:32px;margin-right:7px}.brand+small{font-size:9px;letter-spacing:1px;color:#71847c}.intro{margin-bottom:27px}.eyebrow,.cardhead small{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#719482}h1{font:800 clamp(38px,8vw,53px)/1.08 Arial,Helvetica,sans-serif;letter-spacing:-2px;color:#123b35;margin:12px 0}h1 em{font-style:normal;color:#719b87}.sub{font-size:13px;line-height:1.7;color:#71817b;max-width:420px}.card,.guide{background:white;border:1px solid #e6ede8;border-radius:20px;box-shadow:0 14px 42px #214b3c0b;padding:26px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}h2{font:700 19px Manrope;margin:6px 0}.calicon{background:#e9f3ed;color:#28634e;border-radius:13px;padding:12px;font-size:22px}label{display:block;font-size:12px;font-weight:700;margin:17px 0 8px;color:#344b42}label b{color:#c27b60}input{width:100%;height:49px;border:1px solid #dce7e0;border-radius:11px;padding:0 13px;font:600 14px Arial;color:#203b31;outline:none}input:focus{border-color:#6ca58a;box-shadow:0 0 0 3px #6ca58a20}.hint{display:block;color:#91a097;font-size:10px;margin:7px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips button{background:#f5faf6;border:1px solid #dfeae3;border-radius:9px;padding:8px 10px;color:#245642;font-weight:700;font-size:11px;cursor:pointer}.chips span{color:#84948b;font-weight:400;margin-left:4px}#error{color:#b64d4d;font-size:11px;min-height:0}.primary{width:100%;height:51px;border:0;border-radius:11px;background:#123b35;color:white;font-weight:700;cursor:pointer}.primary:hover{background:#205849}.primary span{margin-left:10px;font-size:17px}.result{margin-top:20px;padding:20px;background:#f2f9f4;border:1px solid #d9e9de;border-radius:15px}.resulttop{font-size:9px;letter-spacing:1px;font-weight:700;color:#638574}.resulttop span{float:right;background:#e0f0e5;border-radius:20px;padding:5px 8px;font-size:8px}.weekday{color:#6b8c7b;margin:17px 0 2px;font-size:14px;font-weight:600}.date{font:800 clamp(32px,7vw,42px) Manrope;color:#123b35;letter-spacing:-1.5px}.explanation{font-size:11px;color:#819187;margin:7px 0}.result hr{border:0;border-top:1px solid #dce9e0;margin:17px 0}.meta{display:flex;gap:30px}.meta div{display:grid;gap:5px}.meta small{font-size:9px;color:#8a9a91}.meta strong{font-size:12px;color:#365344}.copy{margin-top:17px;background:white;border:1px solid #ccdfd2;color:#386c54;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.guide{margin-top:16px;padding:21px}.guide h3{font:700 13px Manrope;margin:0}.muted,.note{font-size:10px;color:#87968e}.units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.units div{display:grid;gap:4px;background:#fafcfb;border:1px solid #e8efea;border-radius:10px;padding:11px 9px}.units b{font:800 16px Manrope;color:#5b8c74}.units strong{font-size:10px}.units small{font-size:9px;color:#8b9991}.note{line-height:1.6;margin:13px 0 0}footer{text-align:center;color:#809087;font-size:10px;padding:23px 8px 0;line-height:1.8}footer small{color:#9aa69f;font-size:9px}[hidden]{display:none!important}@media(max-width:500px){.shell{width:calc(100% - 26px);padding-top:20px}header{margin-bottom:38px}.card{padding:20px 17px}.guide{padding:18px 15px}.units{gap:5px}.units div{padding:9px 7px}.units small{font-size:8px}}
+
+</style></head><body>
+<main class="shell">
+<header><a class="brand" href="#"><span class="plus">＋</span> Clinic<span>Dates</span></a><small>● FOLLOW-UP PLANNER</small></header>
+<section class="intro"><p class="eyebrow">SIMPLE. CLEAR. ACCURATE.</p><h1>When should the<br><em>patient return?</em></h1><p class="sub">Enter the doctor's follow-up instruction and get the next appointment date in seconds.</p></section>
+<section class="card">
+<div class="cardhead"><div><small>DATE CALCULATOR</small><h2>Calculate next appointment</h2></div><span class="calicon">▦</span></div>
+<form id="form" novalidate>
+<label for="clinicDate">Clinic date <b>*</b></label><input id="clinicDate" type="date" required><small class="hint">The date the patient is seeing the doctor.</small>
+<label for="instruction">Doctor's instruction <b>*</b></label><input id="instruction" type="text" inputmode="text" placeholder="e.g. 1/52" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false">
+<small class="hint">Use the doctor's notation: number / unit.</small>
+<div class="chips"><button type="button" data-value="1/52">1/52 <span>1 week</span></button><button type="button" data-value="1/12">1/12 <span>4 weeks</span></button><button type="button" data-value="4/7">4/7 <span>4 days</span></button></div>
+<p id="error" role="alert"></p><button class="primary" type="submit">Calculate appointment date <span>→</span></button>
+</form>
+<section id="result" class="result" hidden aria-live="polite">
+<div class="resulttop">✓ &nbsp; NEXT APPOINTMENT DATE <span>CALCULATED</span></div>
+<p id="weekday" class="weekday"></p><div id="date" class="date"></div><p id="explanation" class="explanation"></p>
+<hr><div class="meta"><div><small>Doctor's instruction</small><strong id="shownInstruction"></strong></div><div><small>Interval applied</small><strong id="duration"></strong></div></div>
+<button id="copy" class="copy">▢ &nbsp; Copy appointment details</button></section>
+</section>
+<section class="guide"><h3>ⓘ &nbsp; How the doctor's notation works</h3><p class="muted">Choose the number that matches the instruction.</p>
+<div class="units"><div><b>N/7</b><strong>Days</strong><small>4/7 = 4 days</small></div><div><b>N/52</b><strong>Weeks</strong><small>1/52 = 7 days</small></div><div><b>N/12</b><strong>4-week months</strong><small>1/12 = 28 days</small></div></div>
+<p class="note">For this calculator, one month (1/12) is exactly 4 weeks (28 days), not a calendar month.</p></section>
+<footer>ClinicDates · A simple appointment scheduling aid<br><small>Always confirm the calculated date against the doctor's instruction and clinic schedule.</small></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const dateInput=$('clinicDate'), instructionInput=$('instruction'), result=$('result'), error=$('error');
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+const plural=(n,s)=>`${n} ${s}${n===1?'':'s'}`;
+function localDate(value){const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d);}
+function parseInstruction(text){
+  const m=text.trim().match(/^(\d+)\s*\/\s*(7|52|12)$/);
+  if(!m) throw Error('Enter N/7 (days), N/52 (weeks), or N/12 (four-week months). Example: 1/52.');
+  const n=Number(m[1]), unit=Number(m[2]);
+  if(!Number.isSafeInteger(n)||n<1||n>1000) throw Error('Enter a number from 1 to 1000 before the slash.');
+  if(unit===7)return {days:n,description:plural(n,'day')};
+  if(unit===52)return {days:n*7,description:`${plural(n,'week')} (${n*7} days)`};
+  return {days:n*28,description:`${plural(n,'four-week month')} (${n*28} days)`};
+}
+function run(){
+ error.textContent='';result.hidden=true;
+ if(!dateInput.value){error.textContent='Please select the patient’s clinic date.';return;}
+ try{
+  const interval=parseInstruction(instructionInput.value),start=localDate(dateInput.value);
+  const next=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+  next.setDate(next.getDate()+interval.days);
+  const weekday=next.toLocaleDateString('en-GB',{weekday:'long'}), instruction=instructionInput.value.trim();
+  $('weekday').textContent=weekday;$('date').textContent=fmt(next);
+  $('explanation').textContent=`${interval.description} after ${fmt(start)}`;
+  $('shownInstruction').textContent=instruction;$('duration').textContent=plural(interval.days,'day');
+  $('copy').dataset.text=`Next appointment: ${weekday}, ${fmt(next)}\nDoctor's instruction: ${instruction}\nInterval applied: ${interval.days} days`;
+  result.hidden=false;
+ }catch(e){error.textContent=e.message;}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();run();});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{instructionInput.value=b.dataset.value;run();}));
+$('copy').addEventListener('click',async()=>{
+ const text=$('copy').dataset.text;
+ try {
+  if(navigator.clipboard && window.isSecureContext) {
+   await navigator.clipboard.writeText(text);
+  } else {
+   const temp=document.createElement('textarea');
+   temp.value=text;temp.setAttribute('readonly','');
+   temp.style.position='fixed';temp.style.opacity='0';
+   document.body.appendChild(temp);temp.select();
+   const copied=document.execCommand('copy');temp.remove();
+   if(!copied) throw new Error('Copy unavailable');
+  }
+  $('copy').textContent='✓ Copied!';
+ } catch {
+  $('copy').textContent='Select and copy the result manually';
+ }
+ setTimeout(()=>$('copy').textContent='▢  Copy appointment details',2200);
+});
+const today=new Date();dateInput.value=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+
+</script></body></html>
